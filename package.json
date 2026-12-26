@@ -1,0 +1,31 @@
+{
+  "name": "talk-dont-type",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo": "node scripts/start.mjs",
+    "dev": "node scripts/start.mjs --dev",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check:live": "vitest run --config vitest.live.config.ts",
+    "setup": "node scripts/setup.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@fontsource/lato": "^6.0.0",
+    "@fontsource/open-sans": "^6.0.0",
+    "lucide-react": "^1.96.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
