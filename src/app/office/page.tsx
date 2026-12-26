@@ -78,7 +78,7 @@ export default function Office() {
               <div className="find-head"><h3>What the records show</h3><SavedTag source={run.source} reason={run.sourceReason} /></div>
               <ul>
                 {run.reply.findings.map((f, i) => (
-                  <li key={i}><p>{f.statement}</p><button className="cite" onClick={() => show(f.record_id, f.quote)}><FileText size={15} aria-hidden />{f.record_id}<q>{f.quote}</q></button></li>
+                  <li key={i}><p>{f.statement}</p><button className="cite" onClick={() => show(f.record_id, f.quote)}><FileText size={15} aria-hidden /><b>{f.record_id}</b><q>{f.quote}</q></button></li>
                 ))}
               </ul>
               <div className={`cause ${run.reply.cause}`}><strong>{CAUSE[run.reply.cause]}</strong><p>{run.reply.cause_summary}</p></div>

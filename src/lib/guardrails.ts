@@ -25,7 +25,9 @@ export function findChemistry(text: string): string[] {
 const inventedNumbers = (text: string, transcript: string) =>
   (text.match(/\d+(?:\.\d+)?/g) ?? []).filter((n) => !words(transcript).some((w) => w.replace(/%$/, "") === n));
 
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1).replace(/\.$/, "");
+/** "Getting loud" -> "getting loud", but leaves codes like "E4 error" alone. */
+const uncap = (s: string) => (/^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s);
 
 function flatten(r: ServiceRecord): Omit<ReviewItem, "id" | "flags" | "edited" | "resolved">[] {
   return [
@@ -33,7 +35,7 @@ function flatten(r: ServiceRecord): Omit<ReviewItem, "id" | "flags" | "edited" |
     ...r.work_not_completed.map((x) => ({ kind: "work_not_completed" as const, text: x.item, reason: x.reason, source_quote: x.source_quote })),
     ...r.equipment_issues.map((x) => ({
       kind: "equipment_issues" as const,
-      text: contains(x.symptom, x.equipment) ? x.symptom : `${x.equipment}: ${x.symptom}`,
+      text: contains(x.symptom, x.equipment) ? x.symptom : `${x.equipment}: ${uncap(x.symptom)}`,
       suspected_cause: x.suspected_cause,
       recurring: x.recurring,
       source_quote: x.source_quote,

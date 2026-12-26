@@ -9,7 +9,7 @@ import { checkReply } from "./checks";
 import { AgentReplySchema, type AgentReply } from "./schema";
 import { runTool, TOOLS, type ToolContext } from "./tools";
 
-const TIMEOUT_MS = Number(process.env.AGENT_TIMEOUT_MS ?? 40_000);
+const TIMEOUT_MS = Number(process.env.AGENT_TIMEOUT_MS ?? 20_000);
 const MAX_TURNS = 6;
 
 export const AGENT_SYSTEM = `You help the office of a pool service company answer a homeowner's message. You prepare findings, a draft reply and a suggested visit. A person in the office reviews everything. You cannot send messages or book visits.
