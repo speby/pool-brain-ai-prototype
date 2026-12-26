@@ -1,6 +1,6 @@
 # Talk, Don't Type: project rules
 
-Live demo prototype. The spec is `PROTOTYPE_BRIEF.md`. A reliable demo beats extra features.
+Live demo prototype. The spec is `PROTOTYPE_BRIEF.md` (kept local, not in the repo). A reliable demo beats extra features.
 
 ## Commands
 - `npm run demo`: production build, Whisper and app on http://localhost:3000 (use this to present)
